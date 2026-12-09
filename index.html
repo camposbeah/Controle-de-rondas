@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Controle de Ronda</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <h1>Ronda de Impressoras</h1>
+    <p id="resumo"></p>
+  </header>
+<!-------MAIN-------> 
+  <main>
+    <section>
+      <h2>Cadastro de impressoras</h2>
+      <form id="form-cadastro">
+        <label>Nome
+          <input type="text" id="cad-nome" required>
+        </label>
+
+        <label>Modelo
+          <input type="text" id="cad-modelo">
+        </label>
+
+        <label>IP
+          <input type="text" id="cad-ip">
+        </label>
+
+        <label>Setor
+          <input type="text" id="cad-setor" required>
+        </label>
+
+        <label>Código do QR / patrimônio
+          <input type="text" id="cad-codigo">
+        </label>
+
+        <button type="button" id="btn-qr">📷 Ler QR da impressora</button>
+        <div id="leitor" style="display:none; margin-bottom:12px;"></div>
+
+        <button type="submit">Cadastrar impressora</button>
+      </form>
+      <ul id="lista-cadastro" class="lista"></ul>
+    </section>
+<!-------registrar ronda-------> 
+    <form id="form-ronda">
+      <h2>Registrar ronda</h2>
+
+      <label>Impressora
+        <select id="impressora" required></select>
+      </label>
+
+      <label>Status
+        <select id="status">
+            <option value="Selecione o status">Selecione o status</option>
+            <option value="OK">OK</option>
+            <option value="Atenção">Atenção</option>
+            <option value="Problema">Problema</option>
+            <option value="Offline">Offline</option>
+        </select>
+      </label>
+
+      <label>Nível de toner (%)
+        <input type="number" id="toner" min="0" max="100" step="10">
+      </label> 
+
+      <label>Nível de papel
+        <select id="papel">
+            <option value="Selecione o nivel de papel">Selecione o nivel de papel</option>
+            <option value="Cheio">Cheio</option>
+            <option value="Baixo">Baixo</option>
+            <option value="Vazio">Vazio</option>
+        </select>
+      </label>
+
+            <label>Foi necessário adicionar papel?
+        <select id="papel">
+            <option value="Selecione">Selecione</option>
+            <option value="Sim">Sim</option>
+            <option value="Não">Não</option>
+        </select>
+      </label>
+
+      <label>Observações
+        <textarea id="obs" rows="3"></textarea>
+      </label>
+
+      <button type="submit">Salvar registro</button>
+    </form>
+
+    <section>
+      <div class="acoes">
+        <h2>Registros da ronda</h2>
+        <div>
+          <button id="exportar" type="button">Exportar CSV</button>
+          <button id="limpar" type="button" class="perigo">Limpar ronda</button>
+        </div>
+      </div>
+      <div class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Impressora</th>
+              <th>Setor</th>
+              <th>Status</th>
+              <th>Toner</th>
+              <th>Papel</th>
+              <th>Contador</th>
+              <th>Obs.</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
